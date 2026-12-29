@@ -76,7 +76,11 @@
     all('.grid figure').forEach(f => mid.observe(f));
   }
 
-  // --- YouTube, once there is a video
-  const f = $('.frame'), id = f.dataset.yt.trim();
-  if (id) f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Abletonizer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  // --- the YouTube player loads only when asked
+  all('[data-yt]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`; f.title = 'Abletonizer video'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    a.replaceWith(f);
+  }));
 })();
